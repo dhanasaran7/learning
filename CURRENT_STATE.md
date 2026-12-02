@@ -33,14 +33,15 @@ Last updated: 2026-12-02 (Asia/Kolkata)
 
 ## Evidence limitations and corrections
 
-- `failure-lab/01-process/evidence/lab.pid` records sleep PID `1284`, which does not match the inspected PID `2749`. Treat `1284` as stale historical data; never use it later to stop a process.
-- The `$!` explanation needs one precise wording correction: a process's PID stays the same while that process lives. Starting another background job changes what `$!` stores; it does not change the earlier process's PID.
-- The reviewed environment did not have a runnable Python interpreter available, so the regression program was code-reviewed but its printed output was not independently run in this session.
+- `failure-lab/01-process/evidence/correction-notes.md` documents that `lab.pid` value `1284` is stale and that the inspected process was PID `2749`. Old PIDs must never be reused later to stop a process.
+- `own-words-notes.md` now correctly distinguishes a process's stable PID from `$!`, which changes when the shell starts a newer background job.
+- `ai-learning/evidence/default-learning-rate.txt` records a successful default run: loss falls from 27.666667 to 0.000012, the size-4 prediction is 9.006713, and the checks pass.
+- `ai-learning/evidence/learning-rate-1.0.txt` is byte-for-byte identical to the default-rate file. It is not valid evidence of a `learning_rate = 1.0` run and must be repeated if the optional comparison is desired.
 
 ## Competency snapshot
 
 - Linux process inspection: L1 — can explain and capture a harmless process. Next growth: compare live process states and resource use over time.
-- Linear-regression foundations: L1 — can explain the learning loop and has implemented a small version. Next growth: run it locally, read its output, and deliberately change one setting.
+- Linear-regression foundations: L2 — built and ran a small gradient-descent implementation with documented output. Next growth: deliberately vary one setting and interpret the changed behavior.
 - Incident/debugging: not yet assessed. No production-impacting action has been attempted.
 
 ## Market context
@@ -49,13 +50,11 @@ The initial live job-market sample was checked on 2026-11-11 across India, Germa
 
 ## Exact next task — Day 2
 
-1. Make a small correction commit: add a note beside `lab.pid` that PID `1284` is stale and that the inspected process was PID `2749`; correct the `$!` wording above. Do not use either old PID to kill anything.
-2. Run `python3 ai-learning/linear_regression.py` in the learner's Linux environment and save the four printed training lines plus `Checks passed.` in an evidence file.
-3. Change only `learning_rate` from `0.1` to `1.0`, run it again, record what happens to loss, then restore `0.1`.
-4. Begin Day 2: capture a process tree and compare a sleeping process with a short, harmless CPU-working process. Explain the observations in first-person words before moving to the next systems concept.
+1. Begin Day 2: capture a process tree and compare a sleeping process with a short, harmless CPU-working process. Explain the observations in first-person words before moving to the next systems concept.
+2. Optional Day 1 follow-up: set `learning_rate = 1.0`, save the real output to `ai-learning/evidence/learning-rate-1.0.txt`, then restore `learning_rate = 0.1`. The saved output must differ from the default-rate output.
 
 ## Evidence to bring next time
 
-- The correction commit hash.
-- Output from both regression runs and a one-paragraph explanation of the difference.
 - Day 2 process-tree and process-comparison output.
+- If completing the optional follow-up: a genuine `learning_rate = 1.0` output and a one-paragraph explanation of the difference.
+
